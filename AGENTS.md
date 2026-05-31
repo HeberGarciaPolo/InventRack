@@ -41,10 +41,11 @@ Estas APIs cambiaron respecto a v15 y no las refleja el training data. Antes de 
 
 ## Auth.js v5
 
-- `lib/auth.ts` exporta `handlers`, `auth`, `signIn`, `signOut` desde la fábrica `NextAuth(...)`. La ruta catch-all `app/api/auth/[...nextauth]/route.ts` solo re-exporta `handlers.GET` y `handlers.POST`.
-- **Para leer la sesión** en Server Components / Route Handlers / Server Actions: `import { auth } from "@/lib/auth"` y `const session = await auth()`. **No existe `getServerSession()`** en v5.
+- `lib/autenticacion.ts` exporta `handlers`, `auth`, `signIn`, `signOut` desde la fábrica `NextAuth(...)`. La ruta catch-all `app/api/auth/[...nextauth]/route.ts` solo re-exporta `handlers.GET` y `handlers.POST`.
+- **Para leer la sesión** en Server Components / Route Handlers / Server Actions: `import { auth } from "@/lib/autenticacion"` y `const session = await auth()`. **No existe `getServerSession()`** en v5.
 - **Estrategia de sesión**: `jwt` (no DB-session), pero igual usa `PrismaAdapter` para persistir `User`/`Account`/`VerificationToken`. La tabla `Session` del schema queda preparada por si se cambia la estrategia.
-- **Proveedores aún no configurados** — `providers: []` está vacío a propósito; se irán añadiendo (Credentials con `bcryptjs`, OAuth, etc.).
+- **Provider Credentials** configurado con `bcryptjs` contra `prisma.user.passwordHash`; callbacks `jwt`/`session` propagan `id` y `rol` (enum `Rol` del schema). Tipado vía module augmentation en `types/next-auth.d.ts` (`Session.user.rol` y `JWT.rol` tipados como `Rol`).
+- Protección de rutas en `proxy.ts` (raíz): redirige no autenticados a `/iniciar-sesion?redirigirA=<ruta>`; `/configuracion/*` requiere `rol === ADMINISTRADOR` (redirige a `/inventario` si no).
 - Página de login custom: `pages.signIn = "/iniciar-sesion"` (la ruta aún no existe en `app/`).
 
 ## Configuración del workspace
