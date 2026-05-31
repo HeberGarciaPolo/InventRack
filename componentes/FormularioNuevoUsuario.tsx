@@ -5,9 +5,9 @@ import { crearUsuarioAccion, type EstadoNuevoUsuario } from "@/app/(dashboard)/u
 import { Rol } from "@/app/generated/prisma/enums";
 import { CampoPassword } from "@/componentes/CampoPassword";
 
-const ETIQUETAS_INPUT = "text-sm font-medium text-zinc-700 dark:text-zinc-300";
+const ETIQUETAS_INPUT = "text-sm font-medium text-slate-300";
 const CLASES_INPUT =
-  "rounded-lg bg-white px-3.5 py-2.5 text-zinc-900 outline-none ring-1 ring-zinc-300 transition focus:ring-2 focus:ring-indigo-500 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-700";
+  "rounded-lg bg-slate-950 px-3.5 py-2.5 text-slate-100 outline-none ring-1 ring-slate-700 transition-all placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500";
 
 export function FormularioNuevoUsuario() {
   const [estado, accion, enviando] = useActionState<EstadoNuevoUsuario, FormData>(
@@ -75,7 +75,7 @@ export function FormularioNuevoUsuario() {
           defaultValue=""
           placeholder="Mínimo 8 caracteres"
         />
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-slate-400">
           Por seguridad, debes reingresarla si hay un error. El usuario podrá cambiarla después.
         </p>
       </div>
@@ -101,7 +101,7 @@ export function FormularioNuevoUsuario() {
       {estado?.ok === false ? (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200 dark:bg-red-950/50 dark:text-red-300 dark:ring-red-900"
+          className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-300 ring-1 ring-rose-500/30"
         >
           {estado.error}
         </p>
@@ -110,7 +110,7 @@ export function FormularioNuevoUsuario() {
       {estado?.ok === true ? (
         <p
           role="status"
-          className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-700 ring-1 ring-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900"
+          className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300 ring-1 ring-emerald-500/30"
         >
           {estado.mensaje}
         </p>
@@ -119,7 +119,7 @@ export function FormularioNuevoUsuario() {
       <button
         type="submit"
         disabled={enviando}
-        className="mt-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:bg-indigo-400"
+        className="mt-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:bg-emerald-700 disabled:text-slate-100"
       >
         {enviando ? "Creando…" : "Crear usuario"}
       </button>

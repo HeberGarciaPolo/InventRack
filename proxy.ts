@@ -3,6 +3,7 @@ import { Rol } from "@/app/generated/prisma/client";
 
 const RUTAS_PUBLICAS = new Set<string>(["/iniciar-sesion"]);
 const PREFIJOS_SOLO_ADMINISTRADOR = ["/configuracion", "/usuarios"];
+const PREFIJOS_BLOQUEADOS_VENDEDOR = ["/proveedores", "/reportes"];
 
 export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;
@@ -15,8 +16,15 @@ export const proxy = auth((req) => {
     return Response.redirect(urlLogin);
   }
 
+  const rol = req.auth.user?.rol;
+
   const requiereAdmin = PREFIJOS_SOLO_ADMINISTRADOR.some((p) => pathname.startsWith(p));
-  if (requiereAdmin && req.auth.user?.rol !== Rol.ADMINISTRADOR) {
+  if (requiereAdmin && rol !== Rol.ADMINISTRADOR) {
+    return Response.redirect(new URL("/inventario", req.nextUrl.origin));
+  }
+
+  const bloqueadoVendedor = PREFIJOS_BLOQUEADOS_VENDEDOR.some((p) => pathname.startsWith(p));
+  if (bloqueadoVendedor && rol === Rol.VENDEDOR) {
     return Response.redirect(new URL("/inventario", req.nextUrl.origin));
   }
 });

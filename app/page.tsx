@@ -1,9 +1,7 @@
-export default function Inicio() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6 py-24">
-      <h1 className="text-4xl font-semibold tracking-tight">
-        Bienvenido a InvenTrack
-      </h1>
-    </main>
-  );
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/autenticacion";
+
+export default async function PaginaRaiz() {
+  const sesion = await auth();
+  redirect(sesion ? "/inventario" : "/iniciar-sesion");
 }
