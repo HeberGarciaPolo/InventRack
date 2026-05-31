@@ -1,0 +1,18 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - heading "InvenTrack" [level=1] [ref=e5]
+        - paragraph [ref=e6]: Ingresa tus credenciales para acceder al panel.
+      - generic [ref=e8]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: Correo electrónico
+          - textbox "Correo electrónico" [ref=e11]:
+            - /placeholder: tu@correo.com
+        - generic [ref=e12]:
+          - generic [ref=e13]: Contraseña
+          - textbox "Contraseña" [ref=e14]:
+            - /placeholder: ••••••••
+        - button "Iniciar sesión" [ref=e15]
+  - button "Open Next.js Dev Tools" [ref=e21] [cursor=pointer]:
+    - img [ref=e22]
