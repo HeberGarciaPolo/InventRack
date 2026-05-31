@@ -2,6 +2,7 @@ import { auth } from "@/lib/autenticacion";
 import { Rol } from "@/app/generated/prisma/client";
 
 const RUTAS_PUBLICAS = new Set<string>(["/iniciar-sesion"]);
+const PREFIJOS_SOLO_ADMINISTRADOR = ["/configuracion", "/usuarios"];
 
 export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;
@@ -14,7 +15,8 @@ export const proxy = auth((req) => {
     return Response.redirect(urlLogin);
   }
 
-  if (pathname.startsWith("/configuracion") && req.auth.user?.rol !== Rol.ADMINISTRADOR) {
+  const requiereAdmin = PREFIJOS_SOLO_ADMINISTRADOR.some((p) => pathname.startsWith(p));
+  if (requiereAdmin && req.auth.user?.rol !== Rol.ADMINISTRADOR) {
     return Response.redirect(new URL("/inventario", req.nextUrl.origin));
   }
 });

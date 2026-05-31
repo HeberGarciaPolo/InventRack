@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { iniciarSesion, type EstadoFormulario } from "@/app/iniciar-sesion/acciones";
+import { CampoPassword } from "@/componentes/CampoPassword";
 
 type Props = {
   redirigirA?: string;
@@ -42,14 +43,12 @@ export function FormularioInicioSesion({ redirigirA }: Props) {
         >
           Contraseña
         </label>
-        <input
+        <CampoPassword
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           minLength={8}
-          className="rounded-lg bg-white px-3.5 py-2.5 text-zinc-900 outline-none ring-1 ring-zinc-300 transition focus:ring-2 focus:ring-indigo-500 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-700"
           placeholder="••••••••"
         />
       </div>
