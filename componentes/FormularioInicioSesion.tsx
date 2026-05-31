@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { iniciarSesion, type EstadoFormulario } from "@/app/iniciar-sesion/acciones";
+import { CampoPassword } from "@/componentes/CampoPassword";
 
 type Props = {
   redirigirA?: string;
@@ -18,10 +19,7 @@ export function FormularioInicioSesion({ redirigirA }: Props) {
       {redirigirA ? <input type="hidden" name="redirigirA" value={redirigirA} /> : null}
 
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor="email"
-          className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
-        >
+        <label htmlFor="email" className="text-sm font-medium text-slate-300">
           Correo electrónico
         </label>
         <input
@@ -30,26 +28,21 @@ export function FormularioInicioSesion({ redirigirA }: Props) {
           type="email"
           autoComplete="email"
           required
-          className="rounded-lg bg-white px-3.5 py-2.5 text-zinc-900 outline-none ring-1 ring-zinc-300 transition focus:ring-2 focus:ring-indigo-500 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-700"
+          className="rounded-lg bg-slate-950 px-3.5 py-2.5 text-slate-100 outline-none ring-1 ring-slate-700 transition-all placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500"
           placeholder="tu@correo.com"
         />
       </div>
 
       <div className="flex flex-col gap-2">
-        <label
-          htmlFor="password"
-          className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
-        >
+        <label htmlFor="password" className="text-sm font-medium text-slate-300">
           Contraseña
         </label>
-        <input
+        <CampoPassword
           id="password"
           name="password"
-          type="password"
           autoComplete="current-password"
           required
           minLength={8}
-          className="rounded-lg bg-white px-3.5 py-2.5 text-zinc-900 outline-none ring-1 ring-zinc-300 transition focus:ring-2 focus:ring-indigo-500 dark:bg-zinc-900 dark:text-zinc-100 dark:ring-zinc-700"
           placeholder="••••••••"
         />
       </div>
@@ -57,7 +50,7 @@ export function FormularioInicioSesion({ redirigirA }: Props) {
       {estado?.error ? (
         <p
           role="alert"
-          className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-red-200 dark:bg-red-950/50 dark:text-red-300 dark:ring-red-900"
+          className="rounded-lg bg-rose-500/10 px-3 py-2 text-sm text-rose-300 ring-1 ring-rose-500/30"
         >
           {estado.error}
         </p>
@@ -66,7 +59,7 @@ export function FormularioInicioSesion({ redirigirA }: Props) {
       <button
         type="submit"
         disabled={enviando}
-        className="mt-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:bg-indigo-400"
+        className="mt-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition-all hover:bg-emerald-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 disabled:cursor-not-allowed disabled:bg-emerald-700 disabled:text-slate-100"
       >
         {enviando ? "Ingresando…" : "Iniciar sesión"}
       </button>
