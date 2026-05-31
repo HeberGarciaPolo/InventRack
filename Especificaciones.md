@@ -17,11 +17,42 @@ Inicialización manual completada. Stack base instalado y estructura de carpetas
 - **bcryptjs** (hash de contraseñas)
 
 ## Idioma obligatorio
-**ESPAÑOL** en archivos, variables, comentarios y UI.
+**ESPAÑOL** (Nombres de archivos, variables, tablas, columnas y comentarios).
+## 🗄️ Arquitectura de Datos (Prisma)
+
+### Entidades y Campos:
+1. **Categoria**
+   - `id`: Int (Autoincremental)
+   - `nombre`: String (Único)
+   - *Relación:* Uno a muchos con Producto.
+
+2. **Proveedor**
+   - `id`: Int (Autoincremental)
+   - `nombreContacto`: String
+   - `telefono`: String
+   - `correo`: String
+   - *Relación:* Uno a muchos con Producto.
+
+3. **Producto**
+   - `id`: Int (Autoincremental)
+   - `nombre`: String
+   - `descripcion`: String?
+   - `precio`: Decimal
+   - `stockActual`: Int
+   - `stockMinimo`: Int
+   - `creadoEn`: DateTime (Now)
+   - *Relaciones:* Pertenece a una Categoria y a un Proveedor.
+
+## 🔐 Seguridad y Roles
+- **Sistema:** Auth.js con adaptador de Prisma.
+- **Roles de Usuario:**
+  - `ADMINISTRADOR`: Acceso total (CRUD de productos, usuarios y reportes).
+  - `ALMACENERO`: Puede editar stock y ver inventario. No elimina productos.
+  - `VENDEDOR`: Solo lectura de productos y registro de ventas.
 
 ## Mapa de carpetas
-- `app/` — Rutas (layouts y páginas en español).
-- `componentes/` — Componentes UI reutilizables.
+- `app/` — Rutas (layouts y páginas en español)  (ej: `app/inventario/page.tsx`).
+- `componentes/` — Componentes UI reutilizables (Botones, Tablas, Formularios).
 - `lib/` — Configuración compartida (cliente Prisma, configuración Auth).
 - `servicios/` — Lógica de acceso a base de datos (capa de servicios).
 - `prisma/` — Esquema y migraciones de Prisma.

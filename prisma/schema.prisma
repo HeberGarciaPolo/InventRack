@@ -17,6 +17,12 @@ datasource db {
 // Referencia: https://authjs.dev/getting-started/adapters/prisma
 // ============================================================
 
+enum Rol {
+  ADMINISTRADOR
+  ALMACENERO
+  VENDEDOR
+}
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -24,6 +30,7 @@ model User {
   emailVerified DateTime?
   image         String?
   passwordHash  String?
+  rol           Rol       @default(VENDEDOR)
   accounts      Account[]
   sessions      Session[]
   createdAt     DateTime  @default(now())
@@ -63,4 +70,50 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+// ============================================================
+// Modelos de dominio: inventario
+// ============================================================
+
+enum Estado {
+  ACTIVO
+  INACTIVO
+}
+
+model Categoria {
+  id        Int        @id @default(autoincrement())
+  nombre    String     @unique
+  productos Producto[]
+  estado    Estado     @default(ACTIVO)
+}
+
+model Proveedor {
+  id             Int        @id @default(autoincrement())
+  nombreContacto String
+  telefono       String
+  correo         String
+  productos      Producto[]
+  estado         Estado     @default(ACTIVO)
+}
+
+model Producto {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  precio      Decimal  @db.Decimal(10, 2)
+  stockActual Int
+  stockMinimo Int
+  creadoEn    DateTime @default(now())
+
+  categoriaId Int
+  categoria   Categoria @relation(fields: [categoriaId], references: [id])
+
+  proveedorId Int
+  proveedor   Proveedor @relation(fields: [proveedorId], references: [id])
+
+  estado Estado @default(ACTIVO)
+
+  @@index([categoriaId])
+  @@index([proveedorId])
 }
